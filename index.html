@@ -1,0 +1,1826 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lethe Guide – Full Modding Reference</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            background: #f7f9fc;
+            color: #1e2b3c;
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 2rem 1.5rem;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 24px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+            padding: 2.5rem 2.8rem;
+        }
+        h1 {
+            font-size: 2.6rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin: 0 0 0.2rem 0;
+            color: #0b1a2b;
+        }
+        h1 small {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #4a617c;
+            display: block;
+            margin-top: 0.2rem;
+        }
+        .toc {
+            background: #f0f4fa;
+            border-radius: 16px;
+            padding: 1.6rem 2rem;
+            margin: 1.8rem 0 2.2rem 0;
+        }
+        .toc h2 {
+            margin-top: 0;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #0b1a2b;
+        }
+        .toc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 0.4rem 1.2rem;
+            padding-left: 0.2rem;
+        }
+        .toc-grid a {
+            color: #1f4b7a;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid transparent;
+            transition: border-color 0.15s;
+        }
+        .toc-grid a:hover {
+            border-bottom-color: #1f4b7a;
+        }
+        h2 {
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 2.8rem 0 1rem 0;
+            padding-bottom: 0.4rem;
+            border-bottom: 2px solid #e2e9f2;
+            color: #0b1a2b;
+        }
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin: 2.2rem 0 0.8rem 0;
+            color: #1a2f44;
+        }
+        h4 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 1.6rem 0 0.4rem 0;
+            color: #1f3a55;
+        }
+        p {
+            margin: 0.6rem 0 1rem 0;
+        }
+        ul,
+        ol {
+            margin: 0.4rem 0 1.2rem 0;
+            padding-left: 1.6rem;
+        }
+        li {
+            margin-bottom: 0.2rem;
+        }
+        code,
+        .code-block {
+            font-family: 'JetBrains Mono', 'Cascadia Code', 'Fira Code', monospace;
+            font-size: 0.9rem;
+        }
+        .code-block {
+            background: #1e2b3c;
+            color: #e4edf5;
+            padding: 0.9rem 1.2rem;
+            border-radius: 12px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
+            margin: 0.8rem 0 1.4rem 0;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+        .code-block .comment {
+            color: #7b9bb5;
+        }
+        .code-block .key {
+            color: #f7c95c;
+        }
+        .code-block .string {
+            color: #9bd7a8;
+        }
+        .code-block .num {
+            color: #b8a0e8;
+        }
+        .inline-code {
+            background: #eef3f8;
+            padding: 0.1rem 0.4rem;
+            border-radius: 6px;
+            font-size: 0.9em;
+            font-family: monospace;
+            color: #1d3d5e;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.2rem 0 1.8rem 0;
+            font-size: 0.95rem;
+        }
+        th {
+            background: #e2eaf3;
+            text-align: left;
+            font-weight: 600;
+            padding: 0.6rem 0.8rem;
+            border: 1px solid #ccd8e4;
+        }
+        td {
+            padding: 0.6rem 0.8rem;
+            border: 1px solid #d6e0ea;
+            vertical-align: top;
+        }
+        tr:nth-child(even) td {
+            background: #f8faff;
+        }
+        .note {
+            background: #f4f8fe;
+            border-left: 4px solid #3b77b0;
+            padding: 0.8rem 1.2rem;
+            border-radius: 8px;
+            margin: 1rem 0 1.4rem 0;
+        }
+        .warning {
+            background: #fff4e5;
+            border-left: 4px solid #c97d2b;
+            padding: 0.8rem 1.2rem;
+            border-radius: 8px;
+            margin: 1rem 0 1.4rem 0;
+        }
+        .hr-light {
+            border: 0;
+            height: 1px;
+            background: linear-gradient(90deg, #d6e0ea, transparent);
+            margin: 2.4rem 0;
+        }
+        .badge {
+            display: inline-block;
+            background: #3b77b0;
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 0.1rem 0.7rem;
+            border-radius: 20px;
+            letter-spacing: 0.02em;
+            margin-right: 0.3rem;
+        }
+        .badge-alt {
+            background: #6a7f9b;
+        }
+        .badge-green {
+            background: #2d7d5a;
+        }
+        .file-path {
+            font-family: monospace;
+            background: #eef3f8;
+            padding: 0.1rem 0.5rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+        }
+        @media (max-width: 700px) {
+            .container {
+                padding: 1.2rem 1rem;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            h2 {
+                font-size: 1.5rem;
+            }
+            h3 {
+                font-size: 1.2rem;
+            }
+            .toc-grid {
+                grid-template-columns: 1fr;
+            }
+            table {
+                font-size: 0.8rem;
+            }
+            td,
+            th {
+                padding: 0.4rem 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+
+        <h1>Lethe Guide <small>Complete reference — Chapters 1–4</small></h1>
+
+        <!-- ===== TABLE OF CONTENTS ===== -->
+        <div class="toc">
+            <h2>📖 Table of Contents</h2>
+            <div class="toc-grid">
+                <a href="#ch1">1. Finding Your Boss Data</a>
+                <a href="#ch1-1">1.1 dumpedData Folder</a>
+                <a href="#ch1-2">1.2 Finding Target Character</a>
+                <a href="#ch1-3">1.3 Finding Skill Info</a>
+                <a href="#ch1-4">1.4 Referencing Bosses</a>
+                <a href="#ch1-5">1.5 ID Collision</a>
+                <a href="#ch2">2. Creating an Encounter Mod</a>
+                <a href="#ch2-1">2.1 Folder Structure</a>
+                <a href="#ch2-2">2.2 Registering Battle Stage</a>
+                <a href="#ch2-3">2.3 Custom Boss Unit</a>
+                <a href="#ch2-4">2.4 Creating Skills</a>
+                <a href="#ch2-5">2.5 Custom Buffs</a>
+                <a href="#ch2-6">2.6 Pattern Design</a>
+                <a href="#ch2-7">2.7 Testing &amp; Debugging</a>
+                <a href="#ch3">3. Advanced Lua</a>
+                <a href="#ch3-1">3.1 Why Lua?</a>
+                <a href="#ch3-2">3.2 File Structure &amp; Wiring</a>
+                <a href="#ch3-3">3.3 TIMING</a>
+                <a href="#ch3-4">3.4 Lua Functions</a>
+                <a href="#ch3-5">3.5 Core Pattern</a>
+                <a href="#ch3-6">3.6 Animation Example</a>
+                <a href="#ch3-7">3.7 Debugging</a>
+                <a href="#ch4">4. Full Sample: Soji Abi</a>
+                <a href="#ch4-1">4.1 Data Acquisition</a>
+                <a href="#ch4-2">4.2 Encounter Setup</a>
+                <a href="#ch4-3">4.3 Custom Skills</a>
+                <a href="#ch4-4">4.4 Lua – Area Barrage</a>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- CHAPTER 1                                                     -->
+        <!-- ============================================================ -->
+        <h2 id="ch1">Chapter 1 — Finding Your Boss Data</h2>
+        <p><em>A mandatory step before you start modding</em></p>
+
+        <h3 id="ch1-1">1. Understanding the dumpedData Folder</h3>
+        <p>Lethe extracts game data into human-readable JSON files. This folder is the reference manual for all modding.</p>
+
+        <div class="code-block">
+            BepInEx/plugins/Lethe/dumpedData/
+            ├── identities/          ← Character (Identity) data
+            ├── skills/              ← Skill data (one file per skill ID)
+            ├── encounters/          ← Existing battle stage data
+            └── limbus_data/
+            ├── abnormality-unit/  ← Abnormality (boss) unit data
+            ├── abnormality-part/  ← Abnormality part (body) data
+            ├── skill/             ← Skill data (bundled files)
+            ├── buff/              ← Buff data
+            └── passive/           ← Passive data
+        </div>
+
+        <p><strong>Folder Overview</strong></p>
+        <table>
+            <thead>
+                <tr><th>Folder</th><th>Contents</th><th>When to Use</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><span class="inline-code">identities/</span></td><td>Character appearance ID, skill IDs, passive list</td><td>Finding a character’s appearance value</td></tr>
+                <tr><td><span class="inline-code">skills/</span></td><td>Detailed skill data by ID (motions, coins, effects)</td><td>Looking up motion names and coin structure</td></tr>
+                <tr><td><span class="inline-code">limbus_data/abnormality-unit/</span></td><td>Pattern, stats, and structure of real abnormality bosses</td><td>Referencing boss data structure wholesale</td></tr>
+                <tr><td><span class="inline-code">encounters/</span></td><td>Existing battle stage configuration</td><td>Reference for writing encounter.json</td></tr>
+            </tbody>
+        </table>
+        <div class="note">💡 <strong>Rule of thumb:</strong> Before creating anything, search dumpedData for something similar first. Referencing existing data causes far fewer mistakes than writing from scratch.</div>
+
+        <h3 id="ch1-2">2. Finding Your Target Character</h3>
+        <p><strong>2-1. Browsing the identities Folder</strong><br />
+            The <span class="inline-code">dumpedData/identities/</span> folder uses character ID numbers as file names. Since there are hundreds of files, use your text editor’s global search feature.</p>
+        <ul>
+            <li><strong>VS Code global search shortcut:</strong> <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>F</kbd></li>
+            <li>Search path: <span class="inline-code">dumpedData/identities/</span></li>
+            <li>Search terms: <span class="inline-code">"Vespa"</span>, <span class="inline-code">"vespa"</span>, <span class="inline-code">"VESPA"</span></li>
+        </ul>
+
+        <p><strong>2-2. Information to Extract from the Character File</strong><br />
+            For Vespa, the data lives in <span class="inline-code">dumpedData/identities/105317.json</span>.</p>
+        <div class="code-block">
+            {
+            "id": 105317,
+            "nameID": 400006,
+            "appearance": "400006_VespaAppearance",
+            "attributeType": "AMBER",
+            "unitKeywordList": ["SMALL", "UNIQUE_COLOR", "VESPA", "FIXER"],
+            "associationList": ["LIMBUS_COMPANY", "LIMBUS_COMPANY_LCD"],
+            "passiveSet": { "passiveIdList": [40000901, 40000602, 40000902, 9999998, 9999999] },
+            "attributeList": [
+            {"skillId": 400006010},
+            {"skillId": 400006020},
+            {"skillId": 400006030},
+            {"skillId": 400006040},
+            {"skillId": 400006050}
+            ]
+            }
+        </div>
+
+        <table>
+            <thead><tr><th>Item</th><th>Field</th><th>Vespa Example</th><th>Purpose</th></tr></thead>
+            <tbody>
+                <tr><td>Appearance ID</td><td><span class="inline-code">appearance</span></td><td><span class="inline-code">"400006_VespaAppearance"</span></td><td>Makes your boss look like this character</td></tr>
+                <tr><td>Name ID</td><td><span class="inline-code">nameID</span></td><td>400006</td><td>Can be reused for the boss’s display name</td></tr>
+                <tr><td>Skill ID list</td><td><span class="inline-code">attributeList[].skillId</span></td><td>400006010, 400006020…</td><td>For looking up skill motion names</td></tr>
+                <tr><td>Keywords</td><td><span class="inline-code">unitKeywordList</span></td><td>["VESPA", "FIXER"...]</td><td>Can be reused on your boss unit</td></tr>
+                <tr><td>Passive list</td><td><span class="inline-code">passiveSet.passiveIdList</span></td><td>[40000901, 40000602...]</td><td>Can be reused on your boss</td></tr>
+            </tbody>
+        </table>
+        <div class="note">⚠️ <span class="inline-code">appearance</span> is the key field. Paste this value into your custom boss unit’s <span class="inline-code">appearance</span> field and the boss will use that character’s model and animations.</div>
+
+        <h3 id="ch1-3">3. Finding Skill Information</h3>
+        <p>Once you have the character’s skill IDs, look up the detailed data for each skill.</p>
+        <p><strong>3-1. Opening Skill Files</strong><br />
+            The <span class="inline-code">dumpedData/skills/</span> folder uses skill IDs as file names.</p>
+        <div class="code-block">
+            dumpedData/skills/
+            ├── 400006010.json   ← Vespa Skill 1
+            ├── 400006020.json   ← Vespa Skill 2
+            ├── 400006030.json   ← Vespa Skill 3
+            ...
+        </div>
+
+        <p><strong>3-2. Information to Extract from a Skill File</strong><br />
+            Opening <span class="inline-code">dumpedData/skills/400006010.json</span>:</p>
+        <div class="code-block">
+            {
+            "id": 400006010,
+            "skillData": [{
+            "skillMotion": "S1",
+            "attributeType": "AMBER",
+            "atkType": "SLASH",
+            "defType": "ATTACK",
+            "targetNum": 1,
+            "defaultValue": 20,
+            "coinList": [
+            { "operatorType": "ADD", "scale": 2, "abilityScriptList": [...] },
+            { "operatorType": "ADD", "scale": 2, "abilityScriptList": [...] }
+            ]
+            }]
+            }
+        </div>
+        <table>
+            <thead><tr><th>Item</th><th>Field</th><th>Vespa S1 Example</th><th>Purpose</th></tr></thead>
+            <tbody>
+                <tr><td>Motion name</td><td><span class="inline-code">skillMotion</span></td><td>"S1"</td><td>Reuse this motion in your custom skill</td></tr>
+                <tr><td>Coin count</td><td>Length of <span class="inline-code">coinList</span></td><td>2</td><td>The natural coin count for this motion</td></tr>
+                <tr><td>Attack type</td><td><span class="inline-code">atkType</span></td><td>"SLASH"</td><td>Reference for skill design</td></tr>
+            </tbody>
+        </table>
+
+        <p><strong>3-3. Mapping Out Vespa’s Full Motion List</strong></p>
+        <table>
+            <thead><tr><th>Skill File</th><th>skillMotion</th><th>Natural Coin Count</th></tr></thead>
+            <tbody>
+                <tr><td>400006010.json</td><td>S1</td><td>2 coins</td></tr>
+                <tr><td>400006020.json</td><td>S2</td><td>2 coins</td></tr>
+                <tr><td>400006030.json</td><td>S3</td><td>1 coin</td></tr>
+                <tr><td>400006040.json</td><td>S4</td><td>1 coin</td></tr>
+                <tr><td>400006050.json</td><td>S5</td><td>1 coin</td></tr>
+                <tr><td>400006060.json</td><td>S6</td><td>2 coins</td></tr>
+                <tr><td>400006070.json</td><td>Default</td><td>1 coin</td></tr>
+            </tbody>
+        </table>
+        <div class="note">💡 <strong>What is the “natural coin count”?</strong> It refers to the number of animation frames the motion has. If your coin count exceeds this number, the last frame repeats. For example, a 5-coin skill using the S1 motion plays coin[0]–coin[1] normally; coin[2]–coin[4] all repeat the same frame as coin[1]. To fix this, see the <span class="inline-code">changemotion()</span> guide in Chapter 3.</div>
+
+        <h3 id="ch1-4">4. Referencing Existing Abnormality Bosses</h3>
+        <p>The most efficient way to build a custom boss is to copy the structure of a similar existing boss.</p>
+        <p><strong>4-1. Browsing the abnormality-unit Folder</strong><br />
+            <span class="inline-code">dumpedData/limbus_data/abnormality-unit/</span><br />
+            Use global search: <span class="inline-code">"VespaAppearance"</span>, <span class="inline-code">"Vespa"</span>, <span class="inline-code">"8001"</span></p>
+
+        <p><strong>4-2. What to Reference in a Boss File</strong></p>
+        <div class="code-block">
+            {
+            "list": [{
+            "id": existingBossID,
+            "appearance": "appearanceID",
+            "classType": "ALEPH",
+            "hp": { "defaultStat": 90, "incrementByLevel": 30 },
+            "minSpeedList": [4],
+            "maxSpeedList": [7],
+            "patternID": "PickByPattern_Abnormality_UptoActionSlotCnt",
+            "abnormalityPartList": [partID],
+            "patternList": [ ... ]
+            }]
+            }
+        </div>
+        <ul>
+            <li><strong>HP values:</strong> Understand balance by looking at the ratio of <span class="inline-code">defaultStat</span> to <span class="inline-code">incrementByLevel</span></li>
+            <li><strong>Speed range:</strong> Find a boss of similar difficulty and use those numbers</li>
+            <li><strong>Pattern count:</strong> How many turns does a full cycle take?</li>
+        </ul>
+
+        <p><strong>4-3. Referencing the abnormality-part Folder</strong><br />
+            <span class="inline-code">dumpedData/limbus_data/abnormality-part/</span></p>
+        <div class="code-block">
+            "resistInfo": {
+            "atkResistList": [
+            {"type": "SLASH",     "value": 0.5},  ← Weak
+            {"type": "PENETRATE", "value": 1.0},  ← Normal
+            {"type": "HIT",       "value": 2.0}   ← Resistant
+            ]
+            }
+        </div>
+
+        <h3 id="ch1-5">5. ID Collision — The Most Dangerous Mistake</h3>
+        <p><strong>5-1. How Lethe Handles IDs</strong><br />
+            When the game starts, Lethe reads files from <span class="inline-code">custom_limbus_data/</span> and merges them into the base game data. If an ID already exists, the original data is overwritten silently.</p>
+        <div class="warning">
+            <strong>⚠️ Original game data:</strong> skill ID 400006010 → Vespa Basic Attack<br />
+            <strong>Your mod:</strong> skill ID 400006010 → your custom skill  ← Collision!<br />
+            <strong>Result:</strong> Every Vespa Identity in the game now uses your skill instead.
+        </div>
+
+        <p><strong>5-2. Symptoms of a Collision</strong></p>
+        <table>
+            <thead><tr><th>Symptom</th><th>Possible Cause</th></tr></thead>
+            <tbody>
+                <tr><td>An existing character’s skill behaves strangely</td><td>Skill ID collision</td></tr>
+                <tr><td>An existing boss’s behavior pattern changes</td><td>Unit ID collision</td></tr>
+                <tr><td>The game crashes in a specific battle</td><td>Part ID collision causes a broken reference</td></tr>
+                <tr><td>A character’s passive disappears</td><td>Passive ID collision</td></tr>
+            </tbody>
+        </table>
+
+        <p><strong>5-3. Safe ID Ranges</strong></p>
+        <table>
+            <thead><tr><th>Item</th><th>Ranges to Avoid</th><th>Recommended Range</th></tr></thead>
+            <tbody>
+                <tr><td>encounter ID</td><td>1 – 100,000</td><td>600,000+</td></tr>
+                <tr><td>Unit ID</td><td>1 – 9,999</td><td>6,000,000+</td></tr>
+                <tr><td>Part ID</td><td>Same as unit ID</td><td>Unit ID + 100</td></tr>
+                <tr><td>Skill ID</td><td>1 – 9,999,999</td><td>Unit ID × 10 + number</td></tr>
+                <tr><td>Buff ID</td><td>1 – 9,999</td><td>Verify manually</td></tr>
+            </tbody>
+        </table>
+        <p><strong>Yellow Harpoon mod’s ID scheme:</strong></p>
+        <ul>
+            <li>encounter: <span class="inline-code">681001</span></li>
+            <li>unit: <span class="inline-code">6810001</span></li>
+            <li>part: <span class="inline-code">6810101</span> (unit + 100)</li>
+            <li>skills: <span class="inline-code">681001010</span>, <span class="inline-code">681001020</span>, <span class="inline-code">681001030</span>... (in steps of 10)</li>
+        </ul>
+        <div class="note">💡 Skills are spaced 10 apart so that a skill like <span class="inline-code">681001015</span> can be inserted between existing ones later.</div>
+
+        <p><strong>5-4. How to Check if an ID Is Already in Use</strong><br />
+            Search <span class="inline-code">dumpedData</span> to verify whether your chosen ID is taken:</p>
+        <ul>
+            <li>VS Code global search: <span class="inline-code">"id": 6810001</span></li>
+            <li>If no results appear, the ID is safe. If results appear, that ID is already used — pick a different number.</li>
+        </ul>
+        <div class="note">💡 <strong>Tip:</strong> Mixing your initials or a date into your ID numbers can also prevent collisions with other mods. Example: creator LH → 681 + 001 = 681001 — use a number combination that means something to you.</div>
+
+        <p><strong>5-5. Intentional Overwrite — Advanced Use</strong><br />
+            ID collision isn’t always bad. If your goal is to modify existing game content, you can deliberately use the original ID to overwrite it. For example, if you want to buff Vespa’s existing Identity (ID 105317), you can create a custom skill with the same skill ID (400006010) to replace the original.</p>
+
+        <p><strong>Summary: Pre-Modding Checklist</strong></p>
+        <ol>
+            <li>Find your target character in <span class="inline-code">dumpedData/identities/</span></li>
+            <li>Note the <span class="inline-code">appearance</span> value → use for the boss's model</li>
+            <li>Note the <span class="inline-code">nameID</span> value → can be reused for the boss's name</li>
+            <li>Note the <span class="inline-code">skillId</span> list → for looking up each skill's <span class="inline-code">skillMotion</span></li>
+            <li>Open each skill file in <span class="inline-code">dumpedData/skills/</span> and record the motion names</li>
+            <li>Find a similar existing boss in <span class="inline-code">abnormality-unit/</span> and reference its structure</li>
+            <li>Decide on your ID numbers in advance</li>
+            <li>Search all of <span class="inline-code">dumpedData</span> to confirm no ID collisions</li>
+            <li>Proceed to Chapter 2 to write the actual files</li>
+        </ol>
+
+        <hr class="hr-light" />
+
+        <!-- ============================================================ -->
+        <!-- CHAPTER 2                                                     -->
+        <!-- ============================================================ -->
+        <h2 id="ch2">Chapter 2 — Creating an Encounter Mod</h2>
+        <p><em>Lethe Framework · Yellow Harpoon (Vespa Boss) as the Running Example</em></p>
+
+        <h3 id="ch2-1">1. Before You Begin</h3>
+        <p><strong>Prerequisites</strong></p>
+        <table>
+            <thead><tr><th>Item</th><th>Description</th></tr></thead>
+            <tbody>
+                <tr><td>LetheLauncher</td><td>The launcher that includes the Lethe framework</td></tr>
+                <tr><td>Text Editor</td><td>VS Code recommended (JSON syntax highlighting)</td></tr>
+                <tr><td>Basic JSON Knowledge</td><td>Understand <span class="inline-code">{}</span>, <span class="inline-code">[]</span>, <span class="inline-code">""</span>, and <span class="inline-code">,</span> rules</td></tr>
+            </tbody>
+        </table>
+
+        <p><strong>What JSON Can Do vs. What Requires Lua</strong></p>
+        <table>
+            <thead><tr><th>JSON Alone</th><th>Requires Lua Script</th></tr></thead>
+            <tbody>
+                <tr><td>Register a battle stage</td><td>Specify animation frames per coin</td></tr>
+                <tr><td>Configure boss stats and resistances</td><td>Conditional pattern switching</td></tr>
+                <tr><td>Set skill effects (buffs, explosions, etc.)</td><td>Complex phase transition logic</td></tr>
+                <tr><td>Design action pattern cycles</td><td>Custom scripted calculations</td></tr>
+            </tbody>
+        </table>
+
+        <h3 id="ch2-2">2. Mod Folder Structure</h3>
+        <div class="code-block">
+            BepInEx/plugins/Lethe/mods/
+            └── MyModName/
+            ├── custom_encounters/       ← Battle stage definitions
+            ├── custom_limbus_data/      ← Units, skills, buffs, and other game data
+            ├── custom_limbus_locale/    ← Text (names, descriptions)
+            ├── custom_sprites/          ← Skill icon images
+            └── modular_lua/             ← Lua scripts (advanced)
+        </div>
+
+        <table>
+            <thead><tr><th>Folder</th><th>Role</th><th>Required?</th></tr></thead>
+            <tbody>
+                <tr><td><span class="inline-code">custom_encounters/</span></td><td>Register battle stages</td><td>Required</td></tr>
+                <tr><td><span class="inline-code">custom_limbus_data/abnormality-unit/</span></td><td>Define boss units</td><td>Required for custom boss</td></tr>
+                <tr><td><span class="inline-code">custom_limbus_data/abnormality-part/</span></td><td>Define boss parts (bodies)</td><td>Required for custom boss</td></tr>
+                <tr><td><span class="inline-code">custom_limbus_data/skill/</span></td><td>Define custom skills</td><td>Required for custom skills</td></tr>
+                <tr><td><span class="inline-code">custom_limbus_locale/</span></td><td>Name and description text</td><td>Optional</td></tr>
+                <tr><td><span class="inline-code">modular_lua/</span></td><td>Lua scripts</td><td>For advanced features</td></tr>
+            </tbody>
+        </table>
+
+        <p><strong>Yellow Harpoon’s Actual Folder Structure</strong></p>
+        <div class="code-block">
+            YellowHarpoon/
+            ├── custom_encounters/
+            │   └── YellowHarpoon/
+            │       ├── encounter.json         ← Battle configuration
+            │       └── subchapterui.json      ← UI/map node placement
+            ├── custom_limbus_data/
+            │   ├── abnormality-unit/
+            │   │   └── vespa.json             ← Boss unit body
+            │   ├── abnormality-part/
+            │   │   └── part.json              ← Boss part (body stats)
+            │   └── skill/
+            │       └── vespa_skills.json      ← 10 custom skills
+            └── modular_lua/
+            └── VespaMotion.lua            ← Animation control (advanced)
+        </div>
+
+        <h3 id="ch2-3">3. Registering a Battle Stage</h3>
+        <p>A battle stage consists of exactly two files, both inside the same folder.</p>
+
+        <p><strong>3-1. encounter.json — The Battle Configuration</strong></p>
+        <div class="code-block">
+            {
+            "id": 681001,
+            "stageLevel": 60,
+            "stageType": "Abnormality",
+            "isBatonPassOn": true,
+            "participantInfo": { "min": 1, "max": 12 },
+            "battleCameraInfo": { "defaultPosX": 0.0, "defaultPosY": 0.0, "defaultPosZ": 40.0 },
+            "waveList": [{
+            "battleMapInfo": { "mapName": "Cp9_Middlefinger", "mapSize": 33.0 },
+            "unitList": [{ "unitID": 6810001, "unitCount": 1, "unitLevel": 87 }],
+            "bgmList": ["Battle_Cp9_Boss_3_2"],
+            "allyPositionID": 58,
+            "enemyPositionID": 57
+            }],
+            "staminaCost": 0,
+            "recommendedLevel": 60,
+            "turnLimit": 99,
+            "rewardList": [],
+            "effectiveResistCondition": 1.2
+            }
+        </div>
+
+        <table>
+            <thead><tr><th>Field</th><th>Description</th><th>Yellow Harpoon Value</th></tr></thead>
+            <tbody>
+                <tr><td><span class="inline-code">id</span></td><td>Unique stage ID. Use 100,000+ to be safe</td><td>681001</td></tr>
+                <tr><td><span class="inline-code">stageType</span></td><td>"Abnormality" (boss) or "Normal" (standard)</td><td>"Abnormality"</td></tr>
+                <tr><td><span class="inline-code">isBatonPassOn</span></td><td>Whether Baton Pass is allowed</td><td>true</td></tr>
+                <tr><td><span class="inline-code">participantInfo</span></td><td>Range of ally participants allowed</td><td>1–12</td></tr>
+                <tr><td><span class="inline-code">waveList</span></td><td>List of battle waves (array)</td><td>1 wave</td></tr>
+                <tr><td><span class="inline-code">unitID</span></td><td>Enemy unit ID</td><td>6810001</td></tr>
+                <tr><td><span class="inline-code">unitLevel</span></td><td>Enemy level</td><td>87</td></tr>
+                <tr><td><span class="inline-code">mapName</span></td><td>Battle map name</td><td>"Cp9_Middlefinger"</td></tr>
+                <tr><td><span class="inline-code">staminaCost</span></td><td>Stamina cost (0 = free)</td><td>0</td></tr>
+                <tr><td><span class="inline-code">turnLimit</span></td><td>Max turns (99 = effectively unlimited)</td><td>99</td></tr>
+            </tbody>
+        </table>
+        <div class="note">💡 <strong>Common mapName values:</strong> "SmokeWar_v1" (urban street), "Cp7.5-1_LCE_Lab_v4" (laboratory), "Cp9_Middlefinger" (Middle Finger building), "Cp6_Boss" (wide boss arena).</div>
+
+        <p><strong>3-2. subchapterui.json — Map Node Placement</strong></p>
+        <div class="code-block">
+            {
+            "chapterId": 2,
+            "subchapterId": 681001,
+            "nodeId": 681001,
+            "storyIdInTheaterData": 0,
+            "isUnlockByUnlockCode": false,
+            "unlockCode": 101,
+            "relatedData": { "chapterId": 2, "subchapterId": 0, "nodeId": 0 },
+            "uiConfig": {
+            "customChapterText": "Yellow Harpoon",
+            "chapterTagIconType": "BATTLE",
+            "region": "p",
+            "mapAreaId": 101,
+            "timeLine": "PLAYGROUND",
+            "illustId": "story-id_E041X"
+            },
+            "type": "STAGE_NODE"
+            }
+        </div>
+        <ul>
+            <li><span class="inline-code">subchapterId</span> / <span class="inline-code">nodeId</span> must match the <span class="inline-code">id</span> in <span class="inline-code">encounter.json</span></li>
+            <li><span class="inline-code">isUnlockByUnlockCode: false</span> → always unlocked</li>
+            <li><span class="inline-code">timeLine: "PLAYGROUND"</span> → places the node in the Playground area (easiest to access)</li>
+        </ul>
+
+        <h3 id="ch2-4">4. Creating a Custom Boss Unit</h3>
+        <p><strong>4-1. abnormality-unit — The Unit Body</strong></p>
+        <div class="code-block">
+            {
+            "list": [{
+            "id": 6810001,
+            "nameID": 400006,
+            "appearance": "400006_VespaAppearance",
+            "classType": "ALEPH",
+            "attributeType": "CRIMSON",
+            "startActionSlotNum": 6,
+            "maxActionSlotNum": 6,
+            "hp": { "defaultStat": 90, "incrementByLevel": 37 },
+            "unitKeywordList": ["SMALL", "UNIQUE_COLOR", "VESPA", "FIXER"],
+            "associationList": ["LIMBUS_COMPANY"],
+            "patternID": "PickByPattern_Abnormality_UptoActionSlotCnt",
+            "abnormalityPartList": [6810101],
+            "initBuffList": [{
+            "level": 1,
+            "list": [{ "buffKeyword": "YellowHarpoonSin", "stack": 1, "turn": 99 }]
+            }],
+            "hasMp": true,
+            "panicType": 1074,
+            "lowMorale": -20,
+            "panic": -45,
+            "passiveSet": { "passiveIdList": [40000901, 40000602, 40000902, 9999998, 9999999] },
+            "attributeList": [
+            {"skillId": 681001010, "number": 0},
+            {"skillId": 681001020, "number": 0},
+            ...
+            ],
+            "patternList": [ ... ]
+            }]
+            }
+        </div>
+        <div class="warning">⚠️ <strong>Critical trap:</strong> Never put 999 in <span class="inline-code">startActionSlotNum</span>. The engine tries to process this literally and malfunctions. Always write an explicit number. Yellow Harpoon uses 6.</div>
+        <div class="note">💡 <strong>initBuffList — turn: 99</strong> Always set <span class="inline-code">turn</span> to 99. Setting <span class="inline-code">turn: 0</span> silently prevents the buff from being applied at all. This is known Lethe behavior.</div>
+
+        <p><strong>4-2. abnormality-part — Part (Body) Stats</strong></p>
+        <div class="code-block">
+            {
+            "list": [{
+            "id": 6810101,
+            "nameID": 400006,
+            "hp": { "defaultStat": 90, "incrementByLevel": 35 },
+            "minSpeedList": [5],
+            "maxSpeedList": [8],
+            "partType": "BODY",
+            "isDestroyable": "false",
+            "spreadMpEffectToAbnormality": "true",
+            "resistInfo": {
+            "atkResistList": [
+            {"type": "SLASH",      "value": 0.5},
+            {"type": "PENETRATE",  "value": 1.0},
+            {"type": "HIT",        "value": 1.0}
+            ],
+            "attributeResistList": [
+            {"type": "CRIMSON",  "value": 1.0},
+            {"type": "SCARLET",  "value": 1.0},
+            {"type": "AMBER",    "value": 1.0},
+            {"type": "SHAMROCK", "value": 1.0},
+            {"type": "AZURE",    "value": 1.0},
+            {"type": "INDIGO",   "value": 1.0},
+            {"type": "VIOLET",   "value": 1.0},
+            {"type": "WHITE",    "value": 0.0},
+            {"type": "BLACK",    "value": 0.0}
+            ]
+            }
+            }]
+            }
+        </div>
+
+        <p><strong>Resistance value reference:</strong></p>
+        <table>
+            <thead><tr><th>value</th><th>Meaning</th></tr></thead>
+            <tbody>
+                <tr><td>0.5</td><td>Weak (50% extra damage taken)</td></tr>
+                <tr><td>1.0</td><td>Normal</td></tr>
+                <tr><td>2.0</td><td>Resistant (50% damage reduction)</td></tr>
+                <tr><td>0.0</td><td>Immune</td></tr>
+            </tbody>
+        </table>
+        <div class="note">💡 The <span class="inline-code">id</span> here must match the number listed in the unit’s <span class="inline-code">abnormalityPartList</span>. In Yellow Harpoon, the unit has <span class="inline-code">abnormalityPartList: [6810101]</span> and the part has <span class="inline-code">id: 6810101</span> — they must align.</div>
+
+        <h3 id="ch2-5">5. Creating Skills</h3>
+        <p><strong>5-1. Understanding the Coin System</strong><br />
+            Every attack skill in Limbus Company is made up of coins. 1 coin = 1 hit.</p>
+        <div class="code-block">
+            When a 3-coin skill executes:
+            coin[0] flipped → heads = attack lands → effect triggers
+            coin[1] flipped → heads = attack lands → effect triggers
+            coin[2] flipped → heads = attack lands → effect triggers
+        </div>
+
+        <p><strong>5-2. Basic Skill Structure</strong> (4-coin Basic Slash, 681001010)</p>
+        <div class="code-block">
+            {
+            "id": 681001010,
+            "textID": 681001010,
+            "skillType": "SKILL",
+            "skillTier": 1,
+            "skillData": [{
+            "iconID": 40000601,
+            "skillTargetType": "RANDOM",
+            "canDuel": true,
+            "canChangeTarget": true,
+            "attributeType": "AMBER",
+            "atkType": "SLASH",
+            "defType": "ATTACK",
+            "skillMotion": "S1",
+            "targetNum": 1,
+            "defaultValue": 20,
+            "skillLevelCorrection": 2,
+            "abilityScriptList": [
+            {"scriptName": "PrimeTargetByLevelSort"},
+            {"scriptName": "EmptyBody"},
+            {"scriptName": "AttackDmgMultiplierByNegativeBuffCountLimit_100", "value": 0.5}
+            ],
+            "coinList": [
+            {"operatorType": "ADD", "scale": 2, "abilityScriptList": [
+            {"scriptName": "GiveBuffOnSucceedAttack",
+            "buffData": {"buffKeyword": "Vibration", "target": "Target", "stack": 5, "turn": 0}}
+            ]},
+            {"operatorType": "ADD", "scale": 2, "abilityScriptList": [
+            {"scriptName": "GiveBuffOnSucceedAttack",
+            "buffData": {"buffKeyword": "Vibration", "target": "Target", "stack": 5, "turn": 0}}
+            ]},
+            {"operatorType": "ADD", "scale": 2, "abilityScriptList": [
+            {"scriptName": "GiveBuffOnSucceedAttack",
+            "buffData": {"buffKeyword": "Vibration", "target": "Target", "stack": 5, "turn": 0}}
+            ]},
+            {"operatorType": "ADD", "scale": 2, "abilityScriptList": [
+            {"scriptName": "GiveBuffOnSucceedAttack",
+            "buffData": {"buffKeyword": "Laceration", "target": "Target", "stack": 0, "turn": 2}}
+            ]}
+            ]
+            }]
+            }
+        </div>
+
+        <p><strong>Skill base field descriptions:</strong></p>
+        <table>
+            <thead><tr><th>Field</th><th>Description</th><th>Example</th></tr></thead>
+            <tbody>
+                <tr><td><span class="inline-code">id</span></td><td>Unique skill ID</td><td>681001010</td></tr>
+                <tr><td><span class="inline-code">skillTier</span></td><td>Skill grade (1 = basic, 2 = intermediate, 3 = advanced)</td><td>1</td></tr>
+                <tr><td><span class="inline-code">attributeType</span></td><td>Skill attribute color</td><td>"AMBER"</td></tr>
+                <tr><td><span class="inline-code">atkType</span></td><td>Attack type (SLASH, PENETRATE, HIT)</td><td>"SLASH"</td></tr>
+                <tr><td><span class="inline-code">defType</span></td><td>Defense type (ATTACK, GUARD, EVADE, COUNTER)</td><td>"ATTACK"</td></tr>
+                <tr><td><span class="inline-code">skillMotion</span></td><td>Animation ID to play</td><td>"S1"</td></tr>
+                <tr><td><span class="inline-code">targetNum</span></td><td>Number of targets</td><td>1 (single), 3 (AoE)</td></tr>
+                <tr><td><span class="inline-code">defaultValue</span></td><td>Base attack power</td><td>20</td></tr>
+                <tr><td><span class="inline-code">skillLevelCorrection</span></td><td>Attack power increase per level</td><td>2</td></tr>
+                <tr><td><span class="inline-code">importanceLevel</span></td><td>AI skill selection weight (higher = more frequent)</td><td>1–10</td></tr>
+            </tbody>
+        </table>
+
+        <p><strong>5-3. Coin Field Descriptions</strong></p>
+        <div class="code-block">
+            {
+            "operatorType": "ADD",
+            "scale": 2,
+            "grade": 2,
+            "color": "GREY",
+            "abilityScriptList": [ ... ]
+            }
+        </div>
+        <ul>
+            <li><span class="inline-code">operatorType</span> — Almost always "ADD"</li>
+            <li><span class="inline-code">scale</span> — Attack power multiplier for this coin</li>
+            <li><span class="inline-code">grade: 2</span> + <span class="inline-code">color: "GREY"</span> — Marks this coin as <strong>Unbreakable</strong></li>
+            <li><span class="inline-code">abilityScriptList</span> — List of effects this coin triggers</li>
+        </ul>
+
+        <p><strong>Unbreakable Coin vs. SuperCoin</strong></p>
+        <table>
+            <thead><tr><th>Concept</th><th>JSON Setting</th><th>Effect</th></tr></thead>
+            <tbody>
+                <tr><td><strong>Unbreakable Coin</strong></td><td><span class="inline-code">grade: 2</span> + <span class="inline-code">color: "GREY"</span></td><td>The coin is not destroyed even when losing a Clash. After the opponent attacks, this coin still fires.</td></tr>
+                <tr><td><strong>SuperCoin</strong></td><td><span class="inline-code">"scriptName": "SuperCoin"</span></td><td>The coin flip always results in Heads. The power bonus is always applied.</td></tr>
+            </tbody>
+        </table>
+        <div class="code-block">
+            {
+            "operatorType": "ADD",
+            "grade": 2,
+            "color": "GREY",
+            "scale": 2,
+            "abilityScriptList": [
+            {"scriptName": "SuperCoin"}
+            ]
+            }
+        </div>
+
+        <p><strong>5-4. Commonly Used abilityScripts</strong></p>
+        <p><strong>Scripts applied to the whole skill (top-level abilityScriptList):</strong></p>
+        <table>
+            <thead><tr><th>scriptName</th><th>Effect</th></tr></thead>
+            <tbody>
+                <tr><td><span class="inline-code">PrimeTargetByLevelSort</span></td><td>Prioritizes higher-level targets</td></tr>
+                <tr><td><span class="inline-code">EmptyBody</span></td><td>Standard abnormality attack body</td></tr>
+                <tr><td><span class="inline-code">SetCoinResultToHeadBySkill</span></td><td>Forces all coins to Heads based on skill power</td></tr>
+                <tr><td><span class="inline-code">SupportiveDefense</span></td><td>Support function for defensive skills</td></tr>
+            </tbody>
+        </table>
+        <p><strong>Scripts applied per coin (inside coinList → abilityScriptList):</strong></p>
+        <table>
+            <thead><tr><th>scriptName</th><th>Effect</th></tr></thead>
+            <tbody>
+                <tr><td><span class="inline-code">SuperCoin</span></td><td>Coin flip always Heads (power bonus always applied)</td></tr>
+                <tr><td><span class="inline-code">GiveBuffOnSucceedAttack</span></td><td>Apply a buff on successful attack</td></tr>
+                <tr><td><span class="inline-code">GiveBuffOnUse</span></td><td>Apply a buff when the skill is used</td></tr>
+                <tr><td><span class="inline-code">VibrationExplosionOnSucceedAttackAndLoseVibrationTurnByCheckSystemAbility</span></td><td>Tremor explosion (value sets the count)</td></tr>
+                <tr><td><span class="inline-code">ActivateTargetLacerationOnSucceedAttack</span></td><td>Activate Laceration on target</td></tr>
+                <tr><td><span class="inline-code">BreakTargetOnSucceedAttack</span></td><td>Break the target</td></tr>
+            </tbody>
+        </table>
+        <div class="code-block">
+            "buffData": {
+            "buffKeyword": "Vibration",   ← Buff type
+            "target": "Target",           ← Target ("Target", "Self", "AllyExceptSelf")
+            "stack": 5,                   ← Stacks to apply
+            "turn": 0                     ← Duration in turns (0 = permanent)
+            }
+        </div>
+
+        <p><strong>5-5. Practical Example: A 10-Coin Major Skill (681001100)</strong></p>
+        <div class="code-block">
+            {
+            "id": 681001100,
+            "skillTier": 3,
+            "skillData": [{
+            "skillMotion": "S10",
+            "targetNum": 1,
+            "defaultValue": 16,
+            "skillLevelCorrection": 7,
+            "abilityScriptList": [
+            {"scriptName": "PrimeTargetByLevelSort"},
+            {"scriptName": "EmptyBody"},
+            {"scriptName": "SetCoinResultToHeadBySkill"},
+            {"scriptName": "AttackDmgUpByRatioViaBuffCheckDevideByStack",
+            "buffData": {"buffKeyword": "Laceration", "buffOwner": "Target", "stack": 10, "value": 0.2}},
+            {"scriptName": "SkipThisRoundOnEndAttack"}
+            ],
+            "coinList": [
+            {"operatorType": "ADD", "grade": 2, "color": "GREY", "scale": 2, "abilityScriptList": [
+            {"scriptName": "SuperCoin"},
+            {"scriptName": "ActivateTargetLacerationOnSucceedAttack", "value": 1}
+            ]},
+            /* ... coin[2]–coin[8] same structure ... */
+            {"operatorType": "ADD", "grade": 2, "color": "GREY", "scale": 2, "abilityScriptList": [
+            {"scriptName": "SuperCoin"},
+            {"scriptName": "BreakTargetOnSucceedAttack"}
+            ]}
+            ]
+            }]
+            }
+        </div>
+        <div class="note">💡 Animation note: When building a 10-coin skill with <span class="inline-code">skillMotion: "S10"</span>, if the animation only has 5 frames, coins coin[5]–coin[9] will all repeat the last frame. To fix this, see the <span class="inline-code">changemotion()</span> guide in Chapter 3.</div>
+
+        <h3 id="ch2-6">6. Creating Custom Buffs</h3>
+        <p>Rather than limiting yourself to the game’s built-in buffs (Tremor, Laceration, etc.), you can create entirely new custom buffs. A custom buff requires three types of files.</p>
+        <div class="code-block">
+            MyMod/
+            ├── custom_buffs/
+            │   └── MyBuff.txt                        ← Buff ID registration (can be empty)
+            ├── custom_limbus_data/
+            │   └── buff/
+            │       └── mybuff.json                   ← Buff properties and behavior
+            └── custom_limbus_locale/
+            └── KR/                               ← Change folder name to match your language (KR, EN, etc.)
+            ├── bufList/
+            │   └── mybuff_locale.json        ← Buff name
+            └── keywordList/
+            └── mybuff_keyword.json       ← Buff tooltip description
+        </div>
+
+        <p><strong>6-1. custom_buffs/*.txt — Buff ID Registration</strong></p>
+        <div class="code-block">
+            custom_buffs/
+            └── YellowHarpoonSin.txt    ← The existence of this file makes "YellowHarpoonSin" a valid buff ID
+        </div>
+        <div class="note">💡 The game must be restarted for a new buff ID to be recognized. Using the same name as an existing game buff will overwrite it (see Chapter 1 on ID collision).</div>
+
+        <p><strong>6-2. custom_limbus_data/buff/*.json — Buff Property Definition</strong></p>
+        <div class="code-block">
+            {
+            "list": [{
+            "id": "YellowHarpoonSin",
+            "iconId": "Nail",
+            "buffClass": "NonvolatileBuff",
+            "buffType": "Positive",
+            "canBeDespelled": false,
+            "list": [],
+            "categoryKeywordList": []
+            }]
+            }
+        </div>
+        <table>
+            <thead><tr><th>Field</th><th>Description</th></tr></thead>
+            <tbody>
+                <tr><td><span class="inline-code">id</span></td><td>Unique buff ID. Must exactly match the .txt filename in <span class="inline-code">custom_buffs/</span></td></tr>
+                <tr><td><span class="inline-code">iconId</span></td><td>Icon ID to display. You can use an existing buff’s ID to borrow its icon</td></tr>
+                <tr><td><span class="inline-code">buffClass</span></td><td>Structural form of the buff (see table below)</td></tr>
+                <tr><td><span class="inline-code">buffType</span></td><td>"Positive", "Negative", or "Neutral" — affects scripts like “remove random debuff”</td></tr>
+                <tr><td><span class="inline-code">canBeDespelled</span></td><td>If false, cannot be forcibly removed</td></tr>
+                <tr><td><span class="inline-code">list</span></td><td>Array of behavior scripts that define what the buff actually does</td></tr>
+                <tr><td><span class="inline-code">categoryKeywordList</span></td><td>Which status condition family this buff belongs to ("COMBUSTION", "LACERATION", etc.)</td></tr>
+            </tbody>
+        </table>
+
+        <p><strong>buffClass types:</strong></p>
+        <table>
+            <thead><tr><th>buffClass</th><th>Description</th></tr></thead>
+            <tbody>
+                <tr><td><span class="inline-code">NonvolatileBuff</span></td><td>Has potency only. Does not expire automatically at turn end</td></tr>
+                <tr><td><span class="inline-code">VolatileBuff</span></td><td>Has potency only. Expires automatically at turn end</td></tr>
+                <tr><td><span class="inline-code">CountableBuff</span></td><td>Has both potency and count</td></tr>
+                <tr><td><span class="inline-code">sinBuff</span></td><td>Similar to CountableBuff. Used by the 7 major status conditions (Tremor, Laceration, etc.)</td></tr>
+            </tbody>
+        </table>
+
+        <p><strong>Optional additional fields:</strong></p>
+        <table>
+            <thead><tr><th>Field</th><th>Description</th><th>Default</th></tr></thead>
+            <tbody>
+                <tr><td><span class="inline-code">maxStack</span></td><td>Maximum potency</td><td>99</td></tr>
+                <tr><td><span class="inline-code">maxTurn</span></td><td>Maximum count</td><td>99</td></tr>
+                <tr><td><span class="inline-code">attributeType</span></td><td>Attribute used by sinBuff (e.g., AMBER, AZURE)</td><td>—</td></tr>
+                <tr><td><span class="inline-code">destroyableOnZero</span></td><td>Automatically removed when potency reaches 0</td><td>—</td></tr>
+                <tr><td><span class="inline-code">destroyableOnZeroTurn</span></td><td>Automatically removed when count reaches 0</td><td>—</td></tr>
+                <tr><td><span class="inline-code">destroyableOnRetreat</span></td><td>Removed when the unit retreats</td><td>—</td></tr>
+            </tbody>
+        </table>
+
+        <p><strong>6-3. list — The Buff’s Actual Behavior Scripts</strong></p>
+        <div class="code-block">
+            "list": [
+            { "ability": "GiveBuffOnRoundStart", "value": 1,
+            "buffData": { "buffKeyword": "Laceration", "target": "Self", "stack": 1, "turn": -1, "activeRound": 0 } },
+            { "ability": "LoseStackOnRoundEndByRatio", "value": 0.5 }
+            ]
+        </div>
+        <div class="note">💡 Find more ability script types by browsing existing buffs in <span class="inline-code">dumpedData/limbus_data/buff/</span>.</div>
+
+        <p><strong>6-4. Custom Buff Icons</strong></p>
+        <ul>
+            <li>Place a <span class="inline-code">buffIcon_{ID}.png</span> file in <span class="inline-code">custom_sprites/</span></li>
+            <li>Then in the buff JSON: <span class="inline-code">"iconId": "YellowHarpoonSin"</span></li>
+        </ul>
+
+        <p><strong>6-5. Buff Locale (Name and Tooltip Text)</strong></p>
+        <div class="code-block">
+            custom_limbus_locale/KR/bufList/mybuff_locale.json
+            {
+            "dataList": [{ "id": "YellowHarpoonSin", "name": "Sin of the Yellow Harpoon" }]
+            }
+
+            custom_limbus_locale/KR/keywordList/mybuff_keyword.json
+            {
+            "dataList": [{ "id": "YellowHarpoonSin",
+            "desc": "Imbued with the energy of the Yellow Harpoon. Certain skills are empowered while this is held." }]
+            }
+        </div>
+
+        <p><strong>6-6. Applying a Custom Buff in a Skill</strong></p>
+        <div class="code-block">
+            {"scriptName": "GiveBuffOnSucceedAttack",
+            "buffData": { "buffKeyword": "YellowHarpoonSin", "target": "Target", "stack": 3, "turn": 2 }}
+        </div>
+
+        <h3 id="ch2-7">7. Pattern Design</h3>
+        <p><strong>7-1. patternList Structure</strong></p>
+        <div class="code-block">
+            "patternID": "PickByPattern_Abnormality_UptoActionSlotCnt",
+            "patternList": [
+            { /* Turn 1 pattern */ },
+            { /* Turn 2 pattern */ },
+            ...
+            ]
+        </div>
+        <ul>
+            <li><span class="inline-code">patternList[0]</span> → used on turn 1</li>
+            <li><span class="inline-code">patternList[1]</span> → used on turn 2</li>
+            <li>After <span class="inline-code">patternList[N-1]</span> → wraps back to <span class="inline-code">patternList[0]</span></li>
+        </ul>
+
+        <p><strong>7-2. Structure of a Single Pattern</strong></p>
+        <div class="code-block">
+            {
+            "slotList": [
+            {"skillParentList": [{"skillChildList": [{"skillID": 681001060, "chance": 1}], "chance": 1}]},
+            {"skillParentList": [{"skillChildList": [{"skillID": 681001090, "chance": 1}], "chance": 1}]},
+            {"skillParentList": [{"skillChildList": [{"skillID": 681001010, "chance": 1}], "chance": 1}]},
+            {"skillParentList": [{"skillChildList": [{"skillID": 681001100, "chance": 1}], "chance": 1}]},
+            {"skillParentList": [{"skillChildList": [{"skillID": 681001030, "chance": 1}], "chance": 1}]},
+            {"skillParentList": [{"skillChildList": [{"skillID": 681001110, "chance": 1}], "chance": 1}]}
+            ]
+            }
+        </div>
+
+        <p><strong>7-3. Pattern Design Tips</strong></p>
+        <ul>
+            <li>Match <span class="inline-code">slotList</span> count to <span class="inline-code">startActionSlotNum</span>. Extra slots beyond that number are ignored.</li>
+            <li>Put skills you always want to appear in the same slot position across all patterns. In Yellow Harpoon, <span class="inline-code">681001060</span> (a counter skill) is in slot 0 of almost every pattern.</li>
+            <li>Skills with high <span class="inline-code">importanceLevel</span> get priority in out-of-pattern selection.</li>
+        </ul>
+
+        <h3 id="ch2-8">8. Testing and Debugging</h3>
+        <p><strong>8-1. Applying Your Mod</strong></p>
+        <ol>
+            <li>Copy the completed mod folder to: <span class="inline-code">BepInEx/plugins/Lethe/mods/MyModName/</span></li>
+            <li>Launch the game using LetheLauncher.</li>
+            <li>Go to the stage select screen and look for the Playground area.</li>
+            <li>If your custom battle node appears, it worked.</li>
+        </ol>
+        <div class="note">💡 File changes made while the game is running are not reflected. Always restart the game after making changes.</div>
+
+        <p><strong>8-2. Checking Errors with the Log</strong><br />
+            Open <span class="inline-code">BepInEx/LogOutput.log</span>. Lethe-related errors begin with <span class="inline-code">[Lethe]</span> or <span class="inline-code">[Warning: Lethe]</span>.</p>
+        <div class="code-block">
+            [Info   : Lethe] loading file from \YellowHarpoon\custom_limbus_data\skill\vespa_skills.json
+            [Warning: Lethe] Skill ID 681001010 not found in attributeList
+        </div>
+
+        <p><strong>8-3. Common Mistakes</strong></p>
+        <table>
+            <thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead>
+            <tbody>
+                <tr><td>Stage node doesn’t appear</td><td><span class="inline-code">subchapterId</span>/<span class="inline-code">nodeId</span> doesn’t match <span class="inline-code">encounter.json</span>’s <span class="inline-code">id</span></td><td>Make all three values identical</td></tr>
+                <tr><td>Boss uses only 1–2 skills</td><td><span class="inline-code">startActionSlotNum</span> set to 999</td><td>Change to the desired number (e.g., 6)</td></tr>
+                <tr><td>Starting buff not applied</td><td><span class="inline-code">initBuffList</span> has <span class="inline-code">turn: 0</span></td><td>Change to <span class="inline-code">turn: 99</span></td></tr>
+                <tr><td>Skill never appears in patterns</td><td>Skill ID not registered in <span class="inline-code">attributeList</span></td><td>Add it to <span class="inline-code">attributeList</span></td></tr>
+                <tr><td>Error about missing part</td><td><span class="inline-code">abnormalityPartList</span> ID doesn’t match part <span class="inline-code">id</span></td><td>Align the IDs</td></tr>
+                <tr><td>JSON parse error</td><td>Missing comma, bracket mismatch</td><td>Validate JSON in VS Code</td></tr>
+            </tbody>
+        </table>
+
+        <p><strong>9. Going Further</strong></p>
+        <ul>
+            <li><strong>Adding Custom Names:</strong> Add a JSON file in <span class="inline-code">custom_limbus_locale/KR/enemyList/</span></li>
+            <li><strong>Multi-Wave Configuration:</strong> Add additional objects to <span class="inline-code">waveList</span> in <span class="inline-code">encounter.json</span>. From wave 2 onwards, leave <span class="inline-code">mapName</span> as an empty string to keep the previous map.</li>
+            <li><strong>Custom Skill Icons:</strong> Place <span class="inline-code">skill_[skillID].png</span> in <span class="inline-code">custom_sprites/</span></li>
+            <li><strong>Advanced Lua Features:</strong> See Chapter 3 for phase transitions, HP-based logic, and custom buff calculations.</li>
+        </ul>
+
+        <hr class="hr-light" />
+
+        <!-- ============================================================ -->
+        <!-- CHAPTER 3                                                     -->
+        <!-- ============================================================ -->
+        <h2 id="ch3">Chapter 3 — Advanced Lua: ModularSkillScripts</h2>
+        <p><em>Solving What JSON Cannot Do</em></p>
+
+        <h3 id="ch3-1">1. Why Lua?</h3>
+        <p>JSON is declarative. You can define “this skill has this effect,” but you cannot express conditional branching like “behave differently depending on the current state.”</p>
+        <table>
+            <thead><tr><th>Desired Behavior</th><th>Reason</th></tr></thead>
+            <tbody>
+                <tr><td>Play different animations per coin index</td><td>JSON has no way to read the coin index</td></tr>
+                <tr><td>Use a different skill when HP is below 50%</td><td>JSON has no conditional branching</td></tr>
+                <tr><td>Change behavior based on the skill used last turn</td><td>JSON has no state storage</td></tr>
+                <tr><td>Calculate values based on buff stack count</td><td>JSON has no runtime computation</td></tr>
+            </tbody>
+        </table>
+
+        <h3 id="ch3-2">2. File Structure and Wiring</h3>
+        <p><strong>2-1. File Location</strong><br />
+            Lua scripts are stored as <span class="inline-code">.lua</span> files inside the <span class="inline-code">modular_lua/</span> folder.</p>
+        <div class="code-block">
+            MyMod/
+            └── modular_lua/
+            └── VespaMotion.lua     ← The filename becomes the script name
+        </div>
+
+        <p><strong>2-2. Calling a Lua Function from JSON</strong></p>
+        <div class="code-block">
+            {"scriptName": "Modular/TIMING:ChangeMotion/LUA:VespaMotion/LUAMAIN:applyVespaMotion"}
+        </div>
+        <ul>
+            <li><span class="inline-code">Modular/</span> — declares use of the ModularSkillScripts system</li>
+            <li><span class="inline-code">TIMING:ChangeMotion</span> — the timing at which the <span class="inline-code">LUAMAIN</span> function runs</li>
+            <li><span class="inline-code">LUA:VespaMotion</span> — references the file <span class="inline-code">modular_lua/VespaMotion.lua</span></li>
+            <li><span class="inline-code">LUAMAIN:applyVespaMotion</span> — the function to call at that timing</li>
+        </ul>
+        <div class="note">💡 The <span class="inline-code">main()</span> function runs automatically at the default timing. Even without a <span class="inline-code">LUAMAIN</span> designation, the <span class="inline-code">main()</span> function inside the Lua file is called automatically every time a coin executes.</div>
+
+        <p><strong>2-3. A Real Skill JSON Example</strong></p>
+        <div class="code-block">
+            {
+            "operatorType": "ADD",
+            "grade": 2,
+            "color": "GREY",
+            "scale": 2,
+            "abilityScriptList": [
+            {"scriptName": "SuperCoin"},
+            {"scriptName": "ActivateTargetLacerationOnSucceedAttack", "value": 1},
+            {"scriptName": "Modular/TIMING:ChangeMotion/LUA:VespaMotion/LUAMAIN:applyVespaMotion"}
+            ]
+            }
+        </div>
+
+        <h3 id="ch3-3">3. TIMING — When Does It Execute?</h3>
+        <table>
+            <thead><tr><th>TIMING Keyword</th><th>Execution Point</th></tr></thead>
+            <tbody>
+                <tr><td><span class="inline-code">ChangeMotion</span></td><td>Immediately before the coin’s animation plays</td></tr>
+                <tr><td><span class="inline-code">BeforeAttack</span></td><td>Immediately before the attack is resolved</td></tr>
+                <tr><td><span class="inline-code">WhenUse</span></td><td>When the skill is selected/used (before any coin executes)</td></tr>
+                <tr><td><span class="inline-code">OnCoinToss</span></td><td>When the coin is flipped (Heads/Tails determination)</td></tr>
+                <tr><td><span class="inline-code">RoundStart</span></td><td>At the start of the round</td></tr>
+            </tbody>
+        </table>
+
+        <p><strong>Execution Order of main() and LUAMAIN</strong></p>
+        <div class="code-block">
+            [Coin selected]
+            ↓
+            main() executes        ← Default timing. Read and store data here
+            ↓
+            [TIMING:OnCoinToss]   ← Heads/Tails determination
+            ↓
+            [TIMING:BeforeAttack] ← Immediately before attack resolution
+            ↓
+            [TIMING:ChangeMotion] ← Immediately before animation. Call changemotion() here
+            ↓
+            [Animation plays]
+            ↓
+            [Attack effects applied]
+        </div>
+        <div class="note">💡 Why separate main() from LUAMAIN? <span class="inline-code">changemotion()</span> can only be called at the <span class="inline-code">ChangeMotion</span> timing. But <span class="inline-code">getactivations()</span> (the current coin index) works more reliably at the default timing (<span class="inline-code">main()</span>). So the pattern is: read and save the coin index in <span class="inline-code">main()</span>, then retrieve it in <span class="inline-code">LUAMAIN</span> to act on it.</div>
+
+        <h3 id="ch3-4">4. Available Lua Functions</h3>
+        <p><strong>4-1. Reading Current State</strong></p>
+        <div class="code-block">
+            local coinIdx = getactivations()          -- current coin index (0-based)
+            local skillId = getskillid()              -- ID of the currently executing skill
+            local turn = round()                      -- current round (turn) number
+            local count = unitcount("Target")         -- unit count for "Self", "Target", "SubTarget", etc.
+        </div>
+
+        <p><strong>4-2. Reading / Writing Buffs</strong></p>
+        <div class="code-block">
+            local stack = getbuff("Self", "Vibration", "stack")
+            local stack = bufcheck("Self", "Vibration", "stack")   -- same as getbuff
+            buff("Self", "Haste", 2, 3, 0)                         -- buff(target, buffKeyword, stack, turn, activeRound)
+            destroybuff("Self", "Vibration", 0)
+        </div>
+
+        <p><strong>4-3. Storing / Reading Data</strong></p>
+        <div class="code-block">
+            setldata("Self", "myKey", 42)
+            setldata("Self", "myKey", "strings work too")
+            setldata("Self", "toDelete", nil)          -- storing nil = deletes the entry
+
+            local val = getldata("Self", "myKey") or 0  -- defaults to 0 if not found
+        </div>
+
+        <p><strong>4-4. Animation Control</strong></p>
+        <div class="code-block">
+            changemotion("S10", 2)   -- changemotion(motionName, frameIndex)
+            -- motionName: "S1", "S2", ... "S10", "Default", etc.
+            -- frameIndex: 0-based. Which frame of that motion to play
+        </div>
+
+        <p><strong>4-5. Skill Slot Control</strong></p>
+        <div class="code-block">
+            skillslotreplace(slotIndex, currentSkillID, replacementSkillID)
+            local slots = skillslotcount("Self")
+        </div>
+
+        <p><strong>4-6. Other Useful Functions</strong></p>
+        <div class="code-block">
+            log("debug message", 0)                    -- writes to BepInEx/LogOutput.log
+            local r = random(0, 3)                     -- random integer in [0,3] inclusive
+            require("OtherFileName")()                 -- call a function from another Lua file
+        </div>
+
+        <h3 id="ch3-5">5. The Core Pattern: main + LUAMAIN Two-Step</h3>
+        <div class="code-block">
+            -- [Step 1] main() — automatically called at coin execution timing
+            function main()
+            local coinIdx = getactivations()
+            local skillId = getskillid()
+            setldata("Self", "saveKey_" .. skillId, coinIdx)
+            end
+
+            -- [Step 2] LUAMAIN function — called at the timing specified by TIMING:
+            function applyMotion()
+            local skillId = getskillid()
+            local coinIdx = getldata("Self", "saveKey_" .. skillId) or 0
+            changemotion("S10", coinIdx)
+            end
+        </div>
+        <div class="note">💡 Why Include skillId in the Key Name? When multiple skills share the same Lua file, each skill needs its own storage space. Including <span class="inline-code">skillId</span> in the key name prevents each skill’s data from interfering with another’s.</div>
+
+        <h3 id="ch3-6">6. Practical Example: Controlling Animation Frames</h3>
+        <p><strong>6-1. The Problem</strong><br />
+            Building a 10-coin skill with <span class="inline-code">skillMotion: "S10"</span>:</p>
+        <ul>
+            <li>If the S10 animation only has 5 frames (0–4)</li>
+            <li>coin[5]–coin[9] all repeat the last frame (frame 4)</li>
+        </ul>
+        <p><strong>Desired behavior:</strong> from coin[5] onwards, alternate between frames 2 and 3</p>
+        <div class="code-block">
+            coin[0] → S10[0]   coin[5] → S10[2] ← manually assigned
+            coin[1] → S10[1]   coin[6] → S10[3] ← manually assigned
+            coin[2] → S10[2]   coin[7] → S10[2] ← manually assigned
+            coin[3] → S10[3]   coin[8] → S10[3] ← manually assigned
+            coin[4] → S10[4]   coin[9] → S10[2] ← manually assigned
+        </div>
+
+        <p><strong>6-2. Full VespaMotion.lua Code</strong></p>
+        <div class="code-block">
+            -- VespaMotion.lua
+            -- Controls animation frames per coin for Vespa's 10-coin skills
+
+            local SKILL_MOTION = {
+            [681001100] = "S10",   -- Harpoon Barrage
+            [681001120] = "S9",    -- Crowd Harpoon
+            }
+
+            local BASE_FRAME_COUNT = 5
+            local LOOP_FRAMES = {2, 3}
+
+            function storeActivation()
+            local coinIdx = getactivations()
+            local skillId = getskillid()
+            setldata("Self", "vmotion_" .. skillId, coinIdx)
+            end
+
+            function applyVespaMotion()
+            local skillId = getskillid()
+            local motionType = SKILL_MOTION[skillId]
+            if not motionType then return end
+
+            local coinIdx = getldata("Self", "vmotion_" .. skillId)
+            if coinIdx == nil then
+            coinIdx = getactivations()
+            end
+
+            local frameIdx
+            if coinIdx < BASE_FRAME_COUNT then
+            frameIdx = coinIdx
+            else
+            local loopPos = (coinIdx - BASE_FRAME_COUNT) % #LOOP_FRAMES
+            frameIdx = LOOP_FRAMES[loopPos + 1]   -- Lua arrays are 1-indexed
+            end
+
+            changemotion(motionType, frameIdx)
+            end
+
+            function main()
+            storeActivation()
+            end
+        </div>
+
+        <p><strong>6-3. Connecting to the Skill JSON</strong></p>
+        <div class="code-block">
+            "coinList": [
+            {
+            "operatorType": "ADD",
+            "grade": 2,
+            "color": "GREY",
+            "scale": 2,
+            "abilityScriptList": [
+            {"scriptName": "SuperCoin"},
+            {"scriptName": "ActivateTargetLacerationOnSucceedAttack", "value": 1},
+            {"scriptName": "Modular/TIMING:ChangeMotion/LUA:VespaMotion/LUAMAIN:applyVespaMotion"}
+            ]
+            },
+            ... (remaining coins, same structure)
+            ]
+        </div>
+        <div class="warning">⚠️ Watch out: There must be no trailing comma after the last item in <span class="inline-code">abilityScriptList</span>. This is the most common JSON format error.</div>
+
+        <p><strong>6-4. Step-by-Step Execution Flow</strong></p>
+        <div class="code-block">
+            coin[7] executes
+            │
+            ├─ main() called
+            │     coinIdx = getactivations()  → 7
+            │     setldata("Self", "vmotion_681001100", 7)
+            │
+            ├─ [Attack resolved]
+            │
+            └─ ChangeMotion timing
+            applyVespaMotion() called
+            coinIdx = getldata("Self", "vmotion_681001100")  → 7
+            7 >= 5, so use LOOP_FRAMES
+            loopPos = (7 - 5) % 2 = 0
+            frameIdx = LOOP_FRAMES[0 + 1] = LOOP_FRAMES[1] = 2
+            changemotion("S10", 2)  → plays frame 2 of S10 ✓
+        </div>
+
+        <h3 id="ch3-7">7. Debugging Lua Scripts</h3>
+        <p><strong>7-1. Inspecting Values with log()</strong></p>
+        <div class="code-block">
+            function applyVespaMotion()
+            local coinIdx = getldata("Self", "vmotion_" .. getskillid()) or -1
+            log("coinIdx = " .. coinIdx, 0)
+            changemotion("S10", coinIdx)
+            end
+        </div>
+        <p>Open <span class="inline-code">BepInEx/LogOutput.log</span> and you’ll see: <span class="inline-code">[Info :ModularSkillScripts] coinIdx = 7</span></p>
+
+        <p><strong>7-2. Common Lua Errors</strong></p>
+        <table>
+            <thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead>
+            <tbody>
+                <tr><td><span class="inline-code">[Error: ModularSkillScripts]</span></td><td>Lua syntax error</td><td>Check for missing <span class="inline-code">end</span>, mismatched quotes</td></tr>
+                <tr><td>Function never executes</td><td>File name and <span class="inline-code">LUA:</span> name don’t match</td><td>Verify <span class="inline-code">LUA:VespaMotion</span> ↔ <span class="inline-code">VespaMotion.lua</span></td></tr>
+                <tr><td>Function never executes</td><td>Function name and <span class="inline-code">LUAMAIN:</span> don’t match</td><td>Check spelling of function name</td></tr>
+                <tr><td><span class="inline-code">nil value</span> error</td><td><span class="inline-code">getldata</span> return value not checked</td><td>Use <span class="inline-code">or defaultValue</span> pattern</td></tr>
+                <tr><td>Animation doesn’t change</td><td><span class="inline-code">changemotion</span> called at wrong timing</td><td>Confirm <span class="inline-code">TIMING:ChangeMotion</span> is set</td></tr>
+            </tbody>
+        </table>
+
+        <p><strong>7-3. Quick Lua Syntax Reference</strong></p>
+        <div class="code-block">
+            -- Variables
+            local x = 10
+            local name = "vespa"
+
+            -- Conditionals
+            if x > 5 then
+            -- ...
+            elseif x == 3 then
+            -- ...
+            else
+            -- ...
+            end
+
+            -- Loops
+            for i = 0, 9 do
+            log("i = " .. i, 0)
+            end
+
+            -- Tables (arrays, 1-indexed)
+            local t = {10, 20, 30}
+            local first = t[1]   -- 10  (Note: Lua starts at 1, not 0)
+            local len = #t       -- 3
+
+            -- Tables (dictionaries)
+            local map = {[681001100] = "S10", [681001120] = "S9"}
+            local val = map[681001100]  -- "S10"
+
+            -- nil check
+            if val == nil then
+            -- value is absent
+            end
+
+            -- String concatenation
+            local msg = "coin: " .. coinIdx  -- use ".." operator
+        </div>
+
+        <hr class="hr-light" />
+
+        <!-- ============================================================ -->
+        <!-- CHAPTER 4                                                     -->
+        <!-- ============================================================ -->
+        <h2 id="ch4">Chapter 4 — Full Sample: Soji Abi (소지아비)</h2>
+        <p><em>A complete boss mod built from scratch. Every file shown is the actual file used.</em></p>
+
+        <h3 id="ch4-1">1. Game Data Acquisition</h3>
+        <p>Before writing any mod files, several values must be pulled from <span class="inline-code">dumpedData</span>. These values cannot be invented — they must match strings and IDs already present in the game.</p>
+
+        <ul>
+            <li><strong>Appearance string:</strong> <span class="inline-code">1322_Pinky_Father2pAppearance</span> (from identities/ for character 1322)</li>
+            <li><strong>Unit script ID:</strong> <span class="inline-code">8380</span> (from an existing boss that shares the same movement and AI behavior)</li>
+            <li><strong>Map name and BGM:</strong> <span class="inline-code">"Cp9_HouseSpidersRoooftop"</span>, <span class="inline-code">["Battle_Cp9_Boss_5", "Battle_Cp9_Boss_6"]</span></li>
+            <li><strong>Spawn position IDs:</strong> <span class="inline-code">allyPositionID: 175</span>, <span class="inline-code">enemyPositionID: 164</span></li>
+            <li><strong>Base-game passive IDs:</strong> <span class="inline-code">132219, 132224, 132220, 132222, 132223, 132214, 132230, 9999998</span></li>
+        </ul>
+
+        <p><strong>ID scheme</strong></p>
+        <ul>
+            <li>encounter: <span class="inline-code">682001</span></li>
+            <li>unit: <span class="inline-code">6820001</span></li>
+            <li>part: <span class="inline-code">6820101</span></li>
+            <li>passive: <span class="inline-code">6820901</span></li>
+            <li>skills: <span class="inline-code">682001010 … 682001200</span> (increments of 10)</li>
+        </ul>
+
+        <h3 id="ch4-2">2. Custom Encounter Setup</h3>
+        <p><strong>Folder structure</strong></p>
+        <div class="code-block">
+            BepInEx/plugins/Lethe/mods/
+            └── 소지아비로/
+            ├── custom_encounters/
+            │   └── 소지아비로/
+            │       ├── encounter.json
+            │       └── subchapterui.json
+            ├── custom_limbus_data/
+            │   ├── abnormality-unit/
+            │   │   └── soji.json
+            │   ├── abnormality-part/
+            │   │   └── soji_part.json
+            │   ├── passive/
+            │   │   └── SojiPassive.json
+            │   └── skill/
+            │       └── soji_skills.json
+            ├── custom_limbus_locale/
+            │   └── KR/
+            │       ├── enemyList/
+            │       │   └── soji_locale.json
+            │       └── skillList/
+            │           └── soji_skills_locale.json
+            └── modular_lua/
+            ├── SojiMotion.lua
+            ├── SojiBarrage.lua
+            └── SojiPattern.lua
+        </div>
+
+        <p><strong>encounter.json</strong></p>
+        <div class="code-block">
+            {
+            "id": 682001,
+            "stageLevel": 77,
+            "stageType": "Abnormality",
+            "isBatonPassOn": true,
+            "participantInfo": { "min": 1, "max": 12 },
+            "battleCameraInfo": { "defaultPosX": 0.0, "defaultPosY": 0.0, "defaultPosZ": 40.0 },
+            "waveList": [{
+            "battleMapInfo": { "mapName": "Cp9_HouseSpidersRoooftop", "mapSize": 33.33 },
+            "unitList": [{ "unitID": 6820001, "unitCount": 1, "unitLevel": 77 }],
+            "bgmList": ["Battle_Cp9_Boss_5", "Battle_Cp9_Boss_6"],
+            "allyPositionID": 175,
+            "enemyPositionID": 164
+            }],
+            "staminaCost": 0,
+            "turnLimit": 99,
+            "rewardList": [],
+            "effectiveResistCondition": 1.2
+            }
+        </div>
+
+        <p><strong>subchapterui.json</strong></p>
+        <div class="code-block">
+            {
+            "chapterId": 2,
+            "subchapterId": 682001,
+            "nodeId": 682001,
+            "isUnlockByUnlockCode": false,
+            "unlockCode": 101,
+            "relatedData": { "chapterId": 2, "subchapterId": 0, "nodeId": 0 },
+            "uiConfig": {
+            "customChapterText": "소지아비로",
+            "chapterTagIconType": "BATTLE",
+            "region": "p",
+            "mapAreaId": 101,
+            "timeLine": "PLAYGROUND"
+            },
+            "type": "STAGE_NODE"
+            }
+        </div>
+
+        <p><strong>soji.json (abnormality-unit)</strong></p>
+        <div class="code-block">
+            {
+            "list": [{
+            "id": 6820001,
+            "appearance": "1322_Pinky_Father2pAppearance",
+            "classType": "ZAYIN",
+            "attributeType": "INDIGO",
+            "unitScriptID": "8380",
+            "startActionSlotNum": 7,
+            "maxActionSlotNum": 7,
+            "specialDuelRank": 5,
+            "hp": { "defaultStat": 532, "incrementByLevel": 18 },
+            "unitKeywordList": ["SMALL", "FINGER", "LITTLE_FINGER_FATHER_ENEMY"],
+            "associationList": ["LITTLE_FINGER", "SPIDER_HOUSE"],
+            "patternID": "PickByPattern_Abnormality_UptoActionSlotCnt",
+            "abnormalityPartList": [6820101],
+            "initBuffList": [],
+            "hasMp": true,
+            "panicType": 1070,
+            "mentalConditionInfo": {
+            "add": [{ "level": 1, "conditionIDList": [
+            { "conditionID": "OnWinDuelAsParryingCountMultiply10AndPlus20Percent" }
+            ]}],
+            "min": [{ "level": 1, "conditionIDList": [
+            { "conditionID": "OnLoseDuelAsParryingCountMultiply3AndPlus10Percent" }
+            ]}]
+            },
+            "attributeList": [
+            { "skillId": 682001010, "number": 0 },
+            { "skillId": 682001020, "number": 0 },
+            { "skillId": 682001030, "number": 0 },
+            { "skillId": 682001040, "number": 0 },
+            { "skillId": 682001060, "number": 0 },
+            { "skillId": 682001080, "number": 0 },
+            { "skillId": 682001100, "number": 0 },
+            { "skillId": 682001110, "number": 0 },
+            { "skillId": 682001130, "number": 0 },
+            { "skillId": 682001140, "number": 0 },
+            { "skillId": 682001160, "number": 0 },
+            { "skillId": 682001170, "number": 0 },
+            { "skillId": 682001180, "number": 0 },
+            { "skillId": 682001190, "number": 0 },
+            { "skillId": 682001200, "number": 0 }
+            ],
+            "passiveSet": {
+            "passiveIdList": [132219, 132224, 132220, 132222, 132223, 132214, 132230, 9999998, 6820901]
+            },
+            "patternList": [ /* 6 patterns */ ]
+            }]
+            }
+        </div>
+
+        <p><strong>soji_part.json (abnormality-part)</strong></p>
+        <div class="code-block">
+            {
+            "list": [{
+            "id": 6820101,
+            "hp": { "defaultStat": 532, "incrementByLevel": 18 },
+            "minSpeedList": [2],
+            "maxSpeedList": [5],
+            "partType": "BODY",
+            "isDestroyable": "false",
+            "spreadMpEffectToAbnormality": "true",
+            "resistInfo": {
+            "atkResistList": [
+            { "type": "SLASH",     "value": 1.2 },
+            { "type": "PENETRATE", "value": 1.0 },
+            { "type": "HIT",       "value": 1.0 }
+            ],
+            "attributeResistList": [
+            { "type": "CRIMSON",  "value": 1.2 },
+            { "type": "SCARLET",  "value": 1.0 },
+            { "type": "AMBER",    "value": 0.8 },
+            { "type": "SHAMROCK", "value": 0.8 },
+            { "type": "AZURE",    "value": 1.2 },
+            { "type": "INDIGO",   "value": 0.8 },
+            { "type": "VIOLET",   "value": 1.0 },
+            { "type": "WHITE",    "value": 2.0 },
+            { "type": "BLACK",    "value": 2.0 }
+            ]
+            },
+            "passiveSet": { "passiveIdList": [132205] }
+            }]
+            }
+        </div>
+
+        <p><strong>SojiPassive.json</strong></p>
+        <div class="code-block">
+            {
+            "list": [{
+            "id": 6820901,
+            "attributeStockCondition": [],
+            "requireIDList": [
+            "Modular/TIMING:AfterSlots/LUA:SojiPattern/LUAMAIN:onSkillUse"
+            ]
+            }]
+            }
+        </div>
+
+        <p><strong>Locale</strong></p>
+        <p><span class="inline-code">soji_locale.json</span> (custom_limbus_locale/KR/enemyList/):</p>
+        <div class="code-block">
+            {
+            "6820001": {
+            "a": 0,
+            "id": "6820001",
+            "name": "소지 아비",
+            "desc": ""
+            }
+            }
+        </div>
+        <p><span class="inline-code">soji_skills_locale.json</span> (custom_limbus_locale/KR/skillList/):</p>
+        <div class="code-block">
+            {
+            "682001020": {
+            "id": "682001020",
+            "levelList": [{
+            "level": 1,
+            "name": "이연잔",
+            "desc": "[적중시] 호흡 1 획득.",
+            "coinlist": [
+            { "coindescs": [{ "desc": "[적중시] 호흡 +1", "summary": "" }] },
+            { "coindescs": [{ "desc": "[적중시] 호흡 +1", "summary": "" }] },
+            { "coindescs": [{ "desc": "[적중시] 호흡 +1", "summary": "" }] },
+            { "coindescs": [{ "desc": "[적중시] 호흡 +1", "summary": "" }] },
+            { "coindescs": [{ "desc": "[적중시] 호흡 +1", "summary": "" }] }
+            ]
+            }]
+            }
+            }
+        </div>
+
+        <h3 id="ch4-3">3. Custom Skills</h3>
+        <p><strong>연격 (682001010)</strong></p>
+        <div class="code-block">
+            {
+            "id": 682001010,
+            "skillTier": 1,
+            "skillType": "SKILL",
+            "skillData": [{
+            "attributeType": "VIOLET",
+            "atkType": "SLASH",
+            "defType": "ATTACK",
+            "targetNum": 5,
+            "skillTargetType": "RANDOM",
+            "canDuel": true,
+            "canChangeTarget": true,
+            "skillLevelCorrection": 0,
+            "defaultValue": 10,
+            "skillMotion": "S1",
+            "viewType": "ENCOUNTER",
+            "parryingCloseType": "NEAR",
+            "abilityScriptList": [
+            { "scriptName": "EmptyBody" },
+            { "scriptName": "GiveBuffOnUse",
+            "buffData": { "buffKeyword": "Breath", "target": "Self", "stack": 0, "turn": 2 } }
+            ],
+            "coinList": [
+            { "operatorType": "ADD", "scale": 4,
+            "abilityScriptList": [
+            { "scriptName": "GiveBuffOnSucceedAttack",
+            "buffData": { "buffKeyword": "Breath", "target": "Self", "stack": 1, "turn": 0 } },
+            { "scriptName": "Modular/TIMING:ChangeMotion/LUA:SojiMotion/LUAMAIN:s1_frame0" }
+            ]},
+            { "operatorType": "ADD", "scale": 4,
+            "abilityScriptList": [
+            { "scriptName": "GiveBuffOnSucceedAttack",
+            "buffData": { "buffKeyword": "Breath", "target": "Self", "stack": 1, "turn": 0 } },
+            { "scriptName": "Modular/TIMING:ChangeMotion/LUA:SojiMotion/LUAMAIN:s1_frame0" }
+            ]},
+            { "operatorType": "ADD", "scale": 4,
+            "abilityScriptList": [
+            { "scriptName": "GiveBuffOnSucceedAttack",
+            "buffData": { "buffKeyword": "Breath", "target": "Self", "stack": 1, "turn": 0 } },
+            { "scriptName": "Modular/TIMING:ChangeMotion/LUA:SojiMotion/LUAMAIN:s1_frame0" }
+            ]},
+            { "operatorType": "ADD", "scale": 7,
+            "abilityScriptList": [
+            { "scriptName": "GiveBuffOnSucceedAttack",
+            "buffData": { "buffKeyword": "Breath", "target": "Self", "stack": 2, "turn": 0 } },
+            { "scriptName": "Modular/TIMING:ChangeMotion/LUA:SojiMotion/LUAMAIN:s1_frame1" }
+            ]}
+            ]
+            }]
+            }
+        </div>
+
+        <p><strong>이연잔 (682001020)</strong></p>
+        <div class="code-block">
+            {
+            "id": 682001020,
+            "skillTier": 1,
+            "skillType": "SKILL",
+            "skillData": [{
+            "attributeType": "VIOLET",
+            "atkType": "SLASH",
+            "defType": "ATTACK",
+            "targetNum": 1,
+            "skillTargetType": "RANDOM",
+            "canDuel": true,
+            "canChangeTarget": true,
+            "skillLevelCorrection": 0,
+            "defaultValue": 10,
+            "skillMotion": "S2",
+            "viewType": "BATTLE",
+            "parryingCloseType": "NEAR",
+            "abilityScriptList": [
+            { "scriptName": "EmptyBody" },
+            { "scriptName": "GiveBuffOnUse",
+            "buffData": { "buffKeyword": "Breath", "target": "Self", "stack": 0, "turn": 3 } }
+            ],
+            "coinList": [
+            { "operatorType": "ADD", "scale": 3,
+            "abilityScriptList": [
+            { "scriptName": "GiveBuffOnSucceedAttack",
+            "buffData": { "buffKeyword": "Breath", "target": "Self", "stack": 1, "turn": 0 } },
+            { "scriptName": "Modular/TIMING:ChangeMotion/LUA:SojiMotion/LUAMAIN:s2_frame1" }
+            ]},
+            { "operatorType": "ADD", "scale": 3,
+            "abilityScriptList": [
+            { "scriptName": "GiveBuffOnSucceedAttack",
+            "buffData": { "buffKeyword": "Breath", "target": "Self", "stack": 1, "turn": 0 } },
+            { "scriptName": "Modular/TIMING:ChangeMotion/LUA:SojiMotion/LUAMAIN:s2_frame1" }
+            ]},
+            { "operatorType": "ADD", "scale": 3,
+            "abilityScriptList": [
+            { "scriptName": "GiveBuffOnSucceedAttack",
+            "buffData": { "buffKeyword": "Breath", "target": "Self", "stack": 1, "turn": 0 } },
+            { "scriptName": "Modular/TIMING:ChangeMotion/LUA:SojiMotion/LUAMAIN:s2_frame2" }
+            ]},
+            { "operatorType": "ADD", "scale": 3,
+            "abilityScriptList": [
+            { "scriptName": "GiveBuffOnSucceedAttack",
+            "buffData": { "buffKeyword": "Breath", "target": "Self", "stack": 1, "turn": 0 } },
+            { "scriptName": "Modular/TIMING:ChangeMotion/LUA:SojiMotion/LUAMAIN:s2_frame1" }
+            ]},
+            { "operatorType": "ADD", "scale": 3,
+            "abilityScriptList": [
+            { "scriptName": "GiveBuffOnSucceedAttack",
+            "buffData": { "buffKeyword": "Breath", "target": "Self", "stack": 1, "turn": 0 } },
+            { "scriptName": "Modular/TIMING:ChangeMotion/LUA:SojiMotion/LUAMAIN:s2_frame2" }
+            ]}
+            ]
+            }]
+            }
+        </div>
+
+        <p><strong>광역 난사 (682001200)</strong></p>
+        <div class="code-block">
+            {
+            "id": 682001200,
+            "skillTier": 3,
+            "skillType": "SKILL",
+            "skillData": [{
+            "attributeType": "INDIGO",
+            "atkType": "SLASH",
+            "defType": "ATTACK",
+            "targetNum": 5,
+            "skillTargetType": "RANDOM",
+            "canDuel": true,
+            "canChangeTarget": true,
+            "skillLevelCorrection": 4,
+            "defaultValue": 9,
+            "importanceLevel": 3,
+            "skillMotion": "S1",
+            "viewType": "ENCOUNTER",
+            "parryingCloseType": "NEAR",
+            "abilityScriptList": [
+            { "scriptName": "EmptyBody" },
+            { "scriptName": "DealRandomTargetAmongTargetsMTFirst" },
+            { "scriptName": "CanBeChangedTargetIgnoreSpeedIfEnemy" },
+            { "scriptName": "Modular/TIMING:BeforeUse/makeunbreakable(1)" }
+            ],
+            "coinList": [
+            /* coins [0]-[6]: barrageRandomS2 */
+            /* coin  [7]:     s6_frame0       */
+            /* coin  [8]:     s3_frame0, Unbreakable, Breath reward */
+            ]
+            }]
+            }
+        </div>
+
+        <h3 id="ch4-4">4. Lua — 광역 난사 (Area Barrage)</h3>
+        <p><strong>4-1. Why Lua Is Needed</strong><br />
+            광역 난사 (682001200) has 9 coins. The S2 animation has 3 frames. Coins 0-6 each play a randomly selected frame per hit. JSON has no <span class="inline-code">random()</span> function — Lua is required.</p>
+
+        <p><strong>4-2. SojiBarrage.lua</strong></p>
+        <div class="code-block">
+            function barrageRandomS2()
+            local frame = random(0, 2)
+            changemotion("S2", frame)
+            log("[SojiBarrage] S2[" .. frame .. "]", 0)
+            end
+        </div>
+        <ul>
+            <li><span class="inline-code">random(0, 2)</span> — Lethe’s built-in RNG function. Returns an integer in the range [0, 2] inclusive.</li>
+            <li><span class="inline-code">changemotion(motionName, frameIndex)</span> — sets the animation clip frame for the currently resolving coin. Only valid at <span class="inline-code">TIMING:ChangeMotion</span>.</li>
+        </ul>
+
+        <p><strong>4-3. The Vibration Chain</strong></p>
+        <div class="code-block">
+            Every coin executes the same four-step sequence:
+            ① SuperCoin                              → flip bypassed, attack resolves unconditionally
+            ② ChangeMotion (Lua)                     → animation frame assigned before the hit renders
+            ③ VibrationExplosionOnSucceedAttack      → detonates current Vibration stacks on target (fires on hit)
+            ④ GiveBuffOnSucceedAttack: Vibration 5/5 → applies 5 stacks of Vibration with 5-turn duration (fires on hit)
+
+            Result across all 9 coins:
+            Coin 0: explode (0 stacks)  → apply Vibration 5
+            Coin 1: explode (5 stacks)  → apply Vibration 5
+            Coin 2: explode (5 stacks)  → apply Vibration 5
+            ...
+            Coin 7: explode (5 stacks), S6[0]  → apply Vibration 5
+            Coin 8: explode (5 stacks), S3[0]  → apply Vibration 5  +  Breath 3 to self
+        </div>
+        <div class="note">💡 Coin 0 explodes at 0 stacks because no Vibration was applied before the skill started. From coin 1 onward, every explosion fires at the full 5 stacks loaded by the previous coin.</div>
+
+        <hr class="hr-light" />
+        <p style="text-align:center; color:#4a617c; font-size:0.9rem;">End of Lethe Guide — Full reference for modding Limbus Company with the Lethe framework.</p>
+
+    </div>
+</body>
+</html>
